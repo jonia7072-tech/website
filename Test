@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonier707 – Kreative 3D-Modelle, Animationen & Videoschnitt</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(135deg, #232526 0%, #4ca1af 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      text-align: center;
+      padding: 3rem 1rem 2rem 1rem;
+      background: rgba(44, 161, 175, 0.15);
+      border-bottom: 2px solid #4ca1af;
+      animation: bounceIn 0.9s;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+    .logo svg { height: 44px; width: 44px; }
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 2px;
+      margin: 0 0 0.6rem 0;
+      color: #4ca1af;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 1.4rem 0;
+      font-weight: 400;
+      color: #e0f7fa;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 0 auto 2.5rem auto;
+      max-width: 920px;
+      animation: fadeInFeatures 1.3s;
+    }
+    @keyframes fadeInFeatures {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .feature {
+      background: rgba(44,161,175,0.19);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(44,161,175,0.12);
+      padding: 1.3rem 1.2rem;
+      width: 260px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.1rem;
+      transition: transform 0.22s, background 0.22s;
+      margin-bottom: 1rem;
+    }
+    .feature:hover {
+      background: #4ca1af;
+      color: #232526;
+      transform: scale(1.04);
+    }
+    .feature-title {
+      font-weight: bold;
+      font-size: 1.25rem;
+      margin-bottom: 0.7rem;
+      color: #e0f7fa;
+      letter-spacing: 1px;
+    }
+    .cta {
+      text-align: center;
+      margin: 2.5rem auto 1.5rem auto;
+    }
+    .cta-btn {
+      background: linear-gradient(90deg,#4ca1af 0%,#232526 100%);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 1rem 2.8rem;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(44,161,175,0.15);
+      cursor: pointer;
+      transition: background 0.18s, transform 0.14s;
+      text-decoration: none;
+      letter-spacing: 1px;
+      margin-top: 1rem;
+      display: inline-block;
+      animation: fadeInBtn 1.6s;
+    }
+    @keyframes fadeInBtn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .cta-btn:hover {
+      background: #232526;
+      color: #4ca1af;
+      transform: scale(1.04);
+    }
+    .extend {
+      background: rgba(44,161,175,0.14);
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(44,161,175,0.07);
+      padding: 1.5rem 1.2rem;
+      margin-bottom: 2.2rem;
+      text-align: center;
+      color: #e1e1e1;
+      font-size: 1.07rem;
+      animation: fadeInExtend 1.2s;
+    }
+    @keyframes fadeInExtend {
+      from { opacity: 0; transform: translateY(25px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 99;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(30,40,44,0.75);
+      justify-content: center;
+      align-items: center;
+      animation: fadeInModal 0.3s;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0;}
+      to { opacity: 1;}
+    }
+    .modal-content {
+      background: #fff;
+      color: #232526;
+      padding: 2rem 1.3rem 1.3rem 1.3rem;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(44,161,175,0.18);
+      min-width: 320px;
+      max-width: 350px;
+      width: 90vw;
+      position: relative;
+      animation: slideUpModal 0.3s;
+    }
+    @keyframes slideUpModal {
+      from { transform: translateY(80px); opacity: 0;}
+      to { transform: translateY(0); opacity: 1;}
+    }
+    .modal-content h3 {
+      margin-top: 0;
+      color: #4ca1af;
+      margin-bottom: 1.2rem;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+    .close-modal {
+      position: absolute;
+      top: 1rem; right: 1.1rem;
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      color: #185a63;
+      cursor: pointer;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.2rem;
+    }
+    label {
+      color: #262626;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    input, select, textarea {
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem;
+      font-size: 1rem;
+      background: #f8fafc;
+      color: #222;
+      box-shadow: 0 0 0 rgba(76,161,175,0);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      background: #e0f7fa;
+      outline: 2px solid #4ca1af;
+      box-shadow: 0 0 8px 2px rgba(76,161,175,0.22);
+    }
+    .budget-currency {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .budget-currency input {
+      padding-right: 2.5rem;
+    }
+    .budget-currency span {
+      position: absolute;
+      right: 1rem;
+      color: #4ca1af;
+      font-weight: 700;
+      font-size: 1.07rem;
+    }
+    .privacy {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.97rem;
+      margin-bottom: 0.1rem;
+      color: #232526;
+    }
+    .submit-btn {
+      background: linear-gradient(90deg,#4ca1af 0%,#232526 100%);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(44,161,175,0.13);
+      cursor: pointer;
+      transition: background 0.18s, transform 0.14s;
+      margin-top: 0.3rem;
+      letter-spacing: 1px;
+    }
+    .submit-btn:hover {
+      background: #232526;
+      color: #4ca1af;
+      transform: scale(1.04);
+    }
+    .success-message {
+      display: none;
+      text-align: center;
+      color: #4ca1af;
+      margin-top: 1.2rem;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 1.3rem 0 0.5rem 0;
+      color: #e0e0e0;
+      font-size: 0.98rem;
+      animation: fadeInFooter 2s;
+    }
+    @keyframes fadeInFooter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (max-width: 900px) {
+      .features { flex-direction: column; align-items: center;}
+      .feature { width: 90vw;}
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem;}
+      .about p, .extend { font-size: 1rem;}
+      section { padding: 0 0.2rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#4ca1af"/>
+        <text x="16" y="22" text-anchor="middle" font-size="16" fill="#fff" font-family="Montserrat">J</text>
+      </svg>
+      <span style="font-size:1.3rem; font-weight:700;">Jonier707</span>
+    </div>
+    <h1>Kreative 3D-Modelle, Animationen & Videoschnitt</h1>
+    <h2>Dein Spezialist für digitale Medien und visuelle Projekte</h2>
+    <nav>
+      <a href="#about">Über mich</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#auftrag">Auftrag</a>
+      <a href="#mehr">Mehr</a>
+    </nav>
+  </div>
+
+  <section class="about" id="about">
+    <h3>Über mich</h3>
+    <p>
+      Willkommen! Mein Name ist Jonier707 und ich bin spezialisiert auf 3D-Modellierung, Animation und Videoschnitt.
+      Mit Kreativität, Erfahrung und Leidenschaft setze ich deine Ideen digital um – von der ersten Skizze bis zum fertigen Produkt!
+      <br><br>
+      <strong>Du hast Fragen? Schreibe mir gern eine Nachricht!</strong>
+    </p>
+  </section>
+
+  <section id="leistungen">
+    <div class="feature-title" style="text-align:center; margin-bottom:1.4rem; font-size:1.34rem;">Leistungen</div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-title">3D-Modelle</div>
+        Individuelle 3D-Objekte nach deinen Vorstellungen – für Games, Produktdesign, Architektur und mehr.
+      </div>
+      <div class="feature">
+        <div class="feature-title">Animationen</div>
+        Bewegte Bilder, Erklärvideos und visuelle Effekte – kreativ und technisch einwandfrei umgesetzt.
+      </div>
+      <div class="feature">
+        <div class="feature-title">Videoschnitt</div>
+        Professioneller Schnitt, Sound, Effekte und Nachbearbeitung für jedes Videoformat.
+      </div>
+    </div>
+  </section>
+
+  <div class="cta" id="auftrag">
+    <button class="cta-btn" onclick="openModal()">Auftrag</button>
+    <div style="margin-top:0.9rem; color:#e1e1e1; font-size:1rem;">
+      Klicke auf den Button, um dein Anliegen direkt hier auszufüllen.
+    </div>
+  </div>
+
+  <!-- Modal for Auftrag -->
+  <div class="modal" id="auftrag-modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()" title="Schließen">&times;</button>
+      <h3>Auftrag ausfüllen</h3>
+      <form id="auftrag-form" autocomplete="off">
+        <label for="name">Ihr Name*</label>
+        <input type="text" id="name" name="name" required placeholder="Vor- und Nachname">
+        <label for="email">E-Mail-Adresse*</label>
+        <input type="email" id="email" name="email" required placeholder="Ihre Kontakt-E-Mail">
+        <label for="kategorie">Kategorie*</label>
+        <select id="kategorie" name="kategorie" required>
+          <option value="">Bitte auswählen</option>
+          <option value="3d-modell">3D-Modell</option>
+          <option value="animation">Animation</option>
+          <option value="videoschnitt">Videoschnitt</option>
+        </select>
+        <div class="budget-currency">
+          <label for="budget">Budget in Euro*</label>
+          <input type="number" id="budget" name="budget" min="1" step="1" required placeholder="z.B. 150">
+          <span>€</span>
+        </div>
+        <label for="auftrag">Beschreibung Ihres Auftrags*</label>
+        <textarea id="auftrag" name="auftrag" rows="4" required placeholder="Beschreiben Sie Ihr Projekt..."></textarea>
+        <div class="privacy">
+          <input type="checkbox" id="datenschutz" name="datenschutz" required>
+          <label for="datenschutz">Ich akzeptiere die <a href="#" style="color:#4ca1af;">Datenschutzbestimmungen</a>.</label>
+        </div>
+        <button type="submit" class="submit-btn">Absenden</button>
+      </form>
+      <div id="success-message" class="success-message">Danke! Deine Anfrage wurde übermittelt.</div>
+    </div>
+  </div>
+
+  <section class="extend" id="mehr">
+    <strong>Hier entstehen bald weitere Bereiche:</strong><br>
+    Portfolio, Blog, FAQ, News, Tutorials und vieles mehr.<br>
+    <br>
+    Schau gern regelmäßig vorbei!
+  </section>
+
+  <footer>
+    &copy; 2025 Jonier707 | Kontakt: <a href="mailto:Jonier707.info@gmail.com" style="color:#4ca1af;">Jonier707.info@gmail.com</a>
+  </footer>
+  <script>
+    function openModal() {
+      document.getElementById('auftrag-modal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('auftrag-modal').style.display = 'none';
+      document.getElementById('success-message').style.display = 'none';
+      document.getElementById('auftrag-form').style.display = 'flex';
+      document.getElementById('auftrag-form').reset();
+    }
+    // Simple fake submit logic
+    document.getElementById('auftrag-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('auftrag-form').style.display = 'none';
+      document.getElementById('success-message').style.display = 'block';
+      // Hier könntest du AJAX/Fetch für echten Versand einbauen
+    });
+    // ESC zum Schließen
+    window.addEventListener('keydown', function(e) {
+      if (e.key === "Escape") closeModal();
+    });
+    // Klick außerhalb Modal zum Schließen
+    document.getElementById('auftrag-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
